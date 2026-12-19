@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments (and their backups)
+.venv/
+.venv.*/
+
+# Data policy: the raw CSV and derived datasets never go to Git (see references/data_source.md)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artifacts are handed over by commit + run ID, not committed
+models/*
+!models/.gitkeep
+
+# MLflow local storage (TP03): keep on disk, keep out of Git
+mlflow.db
+mlflow.db-*
+mlartifacts/
+mlruns/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
