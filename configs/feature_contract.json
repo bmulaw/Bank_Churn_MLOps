@@ -1,0 +1,41 @@
+{
+  "contract_version": "1.0.0",
+  "dataset_name": "bank_customer_churn",
+  "id_column": "customer_id",
+  "target": {
+    "column": "churn",
+    "positive_class": 1,
+    "mapping": {"0": 0, "1": 1},
+    "description": "1 = the customer left the bank (churned), 0 = the customer stayed"
+  },
+  "features": {
+    "numeric": [
+      {"name": "credit_score", "min": 300, "max": 900, "nullable": true},
+      {"name": "age", "min": 18, "max": 120, "nullable": true},
+      {"name": "tenure", "min": 0, "max": 60, "nullable": true},
+      {"name": "balance", "min": 0, "max": 10000000, "nullable": true},
+      {"name": "products_number", "min": 1, "max": 10, "nullable": true},
+      {"name": "estimated_salary", "min": 0, "max": 10000000, "nullable": true}
+    ],
+    "categorical": [
+      {"name": "country", "known_values": ["France", "Germany", "Spain"], "nullable": true},
+      {"name": "gender", "known_values": ["Female", "Male"], "nullable": true}
+    ],
+    "binary": [
+      {"name": "credit_card", "nullable": true},
+      {"name": "active_member", "nullable": true}
+    ]
+  },
+  "null_policy": {
+    "numeric": "median imputation (median learned on the training split only)",
+    "categorical": "constant category '__missing__' (own level; unseen at fit time => all-zero one-hot)",
+    "binary": "most-frequent imputation (learned on the training split only)",
+    "missing_column": "hard failure (ContractError); a missing column is a schema violation, a null value is not",
+    "unknown_category": "ignored by the one-hot encoder (all-zero row); NOT evidence the prediction is reliable"
+  },
+  "notes": [
+    "Real file columns differ from the project brief: country (not Geography), products_number (not NumOfProducts), credit_card (not HasCrCard), active_member (not IsActiveMember), churn (not Exited). RowNumber and Surname do not exist in the supplied CSV.",
+    "credit_card and active_member are already 0/1: they form a 'binary' group (imputed, not scaled, not one-hot encoded) so each stays one interpretable column.",
+    "customer_id is an identifier and the target is churn: neither is ever a model input."
+  ]
+}
