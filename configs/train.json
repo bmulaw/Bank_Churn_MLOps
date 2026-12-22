@@ -1,0 +1,41 @@
+{
+  "contract_path": "configs/feature_contract.json",
+  "data": {
+    "path": "data/raw/Bank_Customer_Churn_Prediction.csv",
+    "expected_sha256": "90f6625c31bdfcb0cde3b94c4f3004e43795e382921d0a5be67c4bd490b38818"
+  },
+  "split": {"seed": 42, "train": 0.6, "valid": 0.2, "test": 0.2},
+  "evaluation": {
+    "threshold": 0.5,
+    "primary_metric": "average_precision",
+    "primary_metric_rationale": "Chosen BEFORE any model was trained. Churn is ~20 % of customers, so accuracy is misleading (always 'stay' scores ~80 %). Average precision summarises precision/recall over all thresholds from continuous positive-class scores, so it does not depend on the 0.5 cut-off."
+  },
+  "selection": {
+    "tie_tolerance": 0.005,
+    "simplicity_order": ["logistic_regression", "random_forest", "hist_gradient_boosting"],
+    "rule": "Pick the learned model with the highest validation primary metric. Any model within tie_tolerance of the best is a tie; among ties pick the simplest per simplicity_order. The majority-class baseline is reported but never selected."
+  },
+  "models": [
+    {"name": "dummy_baseline", "type": "dummy", "params": {"strategy": "most_frequent"}},
+    {"name": "logistic_regression", "type": "logistic_regression", "params": {"max_iter": 1000}},
+    {"name": "random_forest", "type": "random_forest", "params": {"n_estimators": 300, "min_samples_leaf": 5, "n_jobs": 1}},
+    {"name": "hist_gradient_boosting", "type": "hist_gradient_boosting", "params": {"learning_rate": 0.05, "max_iter": 200, "max_depth": 4}}
+  ],
+  "paths": {
+    "reports_dir": "reports",
+    "models_dir": "models",
+    "processed_dir": "data/processed"
+  },
+  "mlflow": {
+    "tracking_uri": "http://127.0.0.1:5000",
+    "experiment": "bank-churn",
+    "registered_model_name": "churn-bank",
+    "candidate_alias": "candidate",
+    "champion_alias": "champion",
+    "model_artifact_name": "churn_pipeline"
+  },
+  "retrain": {
+    "default_model_type": "hist_gradient_boosting",
+    "new_data_valid_fraction": 0.3
+  }
+}
