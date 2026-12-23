@@ -1,0 +1,201 @@
+{
+  "contract_version": "1.0.0",
+  "data": {
+    "categorical_levels": {
+      "country": {
+        "counts": {
+          "France": 5014,
+          "Germany": 2509,
+          "Spain": 2477
+        },
+        "levels_not_in_contract": []
+      },
+      "gender": {
+        "counts": {
+          "Female": 4543,
+          "Male": 5457
+        },
+        "levels_not_in_contract": []
+      }
+    },
+    "dimensions": {
+      "columns": 12,
+      "rows": 10000
+    },
+    "dtypes": {
+      "active_member": "int64",
+      "age": "int64",
+      "balance": "float64",
+      "churn": "int64",
+      "country": "str",
+      "credit_card": "int64",
+      "credit_score": "int64",
+      "customer_id": "int64",
+      "estimated_salary": "float64",
+      "gender": "str",
+      "products_number": "int64",
+      "tenure": "int64"
+    },
+    "duplicate_customer_ids": 0,
+    "missing_values": {
+      "active_member": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "age": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "balance": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "churn": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "country": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "credit_card": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "credit_score": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "customer_id": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "estimated_salary": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "gender": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "products_number": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      },
+      "tenure": {
+        "blank_or_whitespace": 0,
+        "null": 0
+      }
+    },
+    "numeric_summary": {
+      "active_member": {
+        "max": 1.0,
+        "mean": 0.5151,
+        "min": 0.0,
+        "std": 0.499797
+      },
+      "age": {
+        "max": 92.0,
+        "mean": 38.9218,
+        "min": 18.0,
+        "std": 10.487806
+      },
+      "balance": {
+        "max": 250898.09,
+        "mean": 76485.889288,
+        "min": 0.0,
+        "std": 62397.405202
+      },
+      "credit_card": {
+        "max": 1.0,
+        "mean": 0.7055,
+        "min": 0.0,
+        "std": 0.45584
+      },
+      "credit_score": {
+        "max": 850.0,
+        "mean": 650.5288,
+        "min": 350.0,
+        "std": 96.653299
+      },
+      "estimated_salary": {
+        "max": 199992.48,
+        "mean": 100090.239881,
+        "min": 11.58,
+        "std": 57510.492818
+      },
+      "products_number": {
+        "max": 4.0,
+        "mean": 1.5302,
+        "min": 1.0,
+        "std": 0.581654
+      },
+      "tenure": {
+        "max": 10.0,
+        "mean": 5.0128,
+        "min": 0.0,
+        "std": 2.892174
+      }
+    },
+    "roles": {
+      "binary": [
+        "credit_card",
+        "active_member"
+      ],
+      "categorical": [
+        "country",
+        "gender"
+      ],
+      "columns_not_used": [],
+      "id": "customer_id",
+      "numeric": [
+        "credit_score",
+        "age",
+        "tenure",
+        "balance",
+        "products_number",
+        "estimated_salary"
+      ],
+      "target": "churn"
+    },
+    "target": {
+      "column": "churn",
+      "counts": {
+        "0": 7963,
+        "1": 2037
+      },
+      "positive_class": 1,
+      "proportions": {
+        "0": 0.7963,
+        "1": 0.2037
+      }
+    },
+    "values_outside_contract_bounds": {
+      "age": 0,
+      "balance": 0,
+      "credit_score": 0,
+      "estimated_salary": 0,
+      "products_number": 0,
+      "tenure": 0
+    }
+  },
+  "environment": {
+    "packages": {
+      "joblib": "1.6.0",
+      "mlflow": "3.18.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "generated_at_utc": "2026-12-18T10:40:09+00:00",
+  "report_version": 1,
+  "source": {
+    "file_name": "Bank_Customer_Churn_Prediction.csv",
+    "sha256": "90f6625c31bdfcb0cde3b94c4f3004e43795e382921d0a5be67c4bd490b38818",
+    "size_bytes": 561600
+  }
+}

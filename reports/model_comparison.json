@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-18T10:40:39+00:00",
+    "git": {
+      "commit": "d51736bc8ef22a3b7ba9d277c9786034970e026a",
+      "dirty": false
+    },
+    "data_sha256": "90f6625c31bdfcb0cde3b94c4f3004e43795e382921d0a5be67c4bd490b38818",
+    "contract_version": "1.0.0",
+    "primary_metric": "average_precision",
+    "threshold": 0.5,
+    "split": {
+      "seed": 42,
+      "fractions": {
+        "train": 0.6,
+        "valid": 0.2,
+        "test": 0.2
+      },
+      "counts": {
+        "train": 6000,
+        "valid": 2000,
+        "test": 2000
+      },
+      "allocation_sha256": "32fbcd211de3b60d33f11400a563f7a9f8d5a7d8574152ebdafa72fe675a4726"
+    }
+  },
+  "decision": {
+    "selected": "hist_gradient_boosting",
+    "best_by_metric": "hist_gradient_boosting",
+    "tie_group": [
+      "hist_gradient_boosting"
+    ],
+    "primary_metric": "average_precision",
+    "tie_tolerance": 0.005,
+    "reason": "'hist_gradient_boosting' has the highest validation average_precision (0.7211)."
+  },
+  "candidates": [
+    {
+      "model": "dummy_baseline",
+      "type": "dummy",
+      "val_average_precision": 0.204,
+      "val_precision": 0.0,
+      "val_recall": 0.0,
+      "val_f1": 0.0,
+      "val_accuracy": 0.796,
+      "val_roc_auc": 0.5,
+      "fit_seconds": 0.0183,
+      "params": {
+        "constant": null,
+        "random_state": 42,
+        "strategy": "most_frequent"
+      },
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "positive_class": 1,
+        "layout": "rows = true class, columns = predicted class",
+        "matrix": [
+          [
+            1592,
+            0
+          ],
+          [
+            408,
+            0
+          ]
+        ]
+      },
+      "selected": false
+    },
+    {
+      "model": "logistic_regression",
+      "type": "logistic_regression",
+      "val_average_precision": 0.4991617535067188,
+      "val_precision": 0.6206896551724138,
+      "val_recall": 0.22058823529411764,
+      "val_f1": 0.325497287522604,
+      "val_accuracy": 0.8135,
+      "val_roc_auc": 0.7908891885900089,
+      "fit_seconds": 0.0208,
+      "params": {
+        "C": "deprecated",
+        "alpha": 1.0,
+        "class_weight": null,
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "auto",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "positive_class": 1,
+        "layout": "rows = true class, columns = predicted class",
+        "matrix": [
+          [
+            1537,
+            55
+          ],
+          [
+            318,
+            90
+          ]
+        ]
+      },
+      "selected": false
+    },
+    {
+      "model": "random_forest",
+      "type": "random_forest",
+      "val_average_precision": 0.7087269580534241,
+      "val_precision": 0.7918367346938775,
+      "val_recall": 0.47549019607843135,
+      "val_f1": 0.5941807044410413,
+      "val_accuracy": 0.8675,
+      "val_roc_auc": 0.8745858582126318,
+      "fit_seconds": 1.6262,
+      "params": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "positive_class": 1,
+        "layout": "rows = true class, columns = predicted class",
+        "matrix": [
+          [
+            1541,
+            51
+          ],
+          [
+            214,
+            194
+          ]
+        ]
+      },
+      "selected": false
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "type": "hist_gradient_boosting",
+      "val_average_precision": 0.7211238525349979,
+      "val_precision": 0.7545126353790613,
+      "val_recall": 0.5122549019607843,
+      "val_f1": 0.6102189781021898,
+      "val_accuracy": 0.8665,
+      "val_roc_auc": 0.8788004052123362,
+      "fit_seconds": 0.2266,
+      "params": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": "auto",
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": 4,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "positive_class": 1,
+        "layout": "rows = true class, columns = predicted class",
+        "matrix": [
+          [
+            1524,
+            68
+          ],
+          [
+            199,
+            209
+          ]
+        ]
+      },
+      "selected": true
+    }
+  ]
+}
