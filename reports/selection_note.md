@@ -1,6 +1,6 @@
 # Model selection note
 
-*Generated 2026-12-18T10:40:39+00:00 from commit `d51736bc8e`.*
+*Generated 2026-12-23T19:17:10+00:00 from commit `600f0142db` (uncommitted changes present).*
 
 ## Criterion chosen in advance
 
@@ -14,10 +14,10 @@
 
 | Model | AP | Precision | Recall | F1 | Accuracy | Fit s | Selected |
 |---|---:|---:|---:|---:|---:|---:|:---:|
-| dummy_baseline | 0.2040 | 0.0000 | 0.0000 | 0.0000 | 0.7960 | 0.02 |  |
-| logistic_regression | 0.4992 | 0.6207 | 0.2206 | 0.3255 | 0.8135 | 0.02 |  |
-| random_forest | 0.7087 | 0.7918 | 0.4755 | 0.5942 | 0.8675 | 1.63 |  |
-| hist_gradient_boosting | 0.7211 | 0.7545 | 0.5123 | 0.6102 | 0.8665 | 0.23 | yes |
+| dummy_baseline | 0.2040 | 0.0000 | 0.0000 | 0.0000 | 0.7960 | 0.01 |  |
+| logistic_regression | 0.4992 | 0.6207 | 0.2206 | 0.3255 | 0.8135 | 0.03 |  |
+| random_forest | 0.7090 | 0.7912 | 0.4828 | 0.5997 | 0.8685 | 1.09 |  |
+| hist_gradient_boosting | 0.7211 | 0.7545 | 0.5123 | 0.6102 | 0.8665 | 0.16 | yes |
 
 ## Decision
 

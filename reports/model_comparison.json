@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-18T10:40:39+00:00",
+    "generated_at_utc": "2026-12-23T19:17:10+00:00",
     "git": {
-      "commit": "d51736bc8ef22a3b7ba9d277c9786034970e026a",
-      "dirty": false
+      "commit": "600f0142db0018ee59961c86e25fff1fa59364da",
+      "dirty": true
     },
     "data_sha256": "90f6625c31bdfcb0cde3b94c4f3004e43795e382921d0a5be67c4bd490b38818",
     "contract_version": "1.0.0",
@@ -44,7 +44,7 @@
       "val_f1": 0.0,
       "val_accuracy": 0.796,
       "val_roc_auc": 0.5,
-      "fit_seconds": 0.0183,
+      "fit_seconds": 0.0116,
       "params": {
         "constant": null,
         "random_state": 42,
@@ -79,7 +79,7 @@
       "val_f1": 0.325497287522604,
       "val_accuracy": 0.8135,
       "val_roc_auc": 0.7908891885900089,
-      "fit_seconds": 0.0208,
+      "fit_seconds": 0.0326,
       "params": {
         "C": "deprecated",
         "alpha": 1.0,
@@ -118,13 +118,13 @@
     {
       "model": "random_forest",
       "type": "random_forest",
-      "val_average_precision": 0.7087269580534241,
-      "val_precision": 0.7918367346938775,
-      "val_recall": 0.47549019607843135,
-      "val_f1": 0.5941807044410413,
-      "val_accuracy": 0.8675,
-      "val_roc_auc": 0.8745858582126318,
-      "fit_seconds": 1.6262,
+      "val_average_precision": 0.7090161119897841,
+      "val_precision": 0.7911646586345381,
+      "val_recall": 0.48284313725490197,
+      "val_f1": 0.5996955859969558,
+      "val_accuracy": 0.8685,
+      "val_roc_auc": 0.8751370208887574,
+      "fit_seconds": 1.0909,
       "params": {
         "bootstrap": true,
         "categorical_features": null,
@@ -156,12 +156,12 @@
         "layout": "rows = true class, columns = predicted class",
         "matrix": [
           [
-            1541,
-            51
+            1540,
+            52
           ],
           [
-            214,
-            194
+            211,
+            197
           ]
         ]
       },
@@ -176,7 +176,7 @@
       "val_f1": 0.6102189781021898,
       "val_accuracy": 0.8665,
       "val_roc_auc": 0.8788004052123362,
-      "fit_seconds": 0.2266,
+      "fit_seconds": 0.1601,
       "params": {
         "categorical_features": "from_dtype",
         "class_weight": null,

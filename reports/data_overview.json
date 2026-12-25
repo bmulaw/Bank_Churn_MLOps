@@ -188,10 +188,10 @@
       "scikit-learn": "1.10.0",
       "scipy": "1.18.1"
     },
-    "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
-    "python": "3.12.3"
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "python": "3.12.16"
   },
-  "generated_at_utc": "2026-12-18T10:40:09+00:00",
+  "generated_at_utc": "2026-12-23T19:16:49+00:00",
   "report_version": 1,
   "source": {
     "file_name": "Bank_Customer_Churn_Prediction.csv",
