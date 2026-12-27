@@ -1,0 +1,43 @@
+{
+  "triggered_at_utc": "2026-12-27T18:36:45+00:00",
+  "reason": "smoke-test",
+  "primary_metric": "average_precision",
+  "validation": {
+    "n": 2000,
+    "note": "current and candidate are scored on the SAME validation customers"
+  },
+  "current": {
+    "version": "1",
+    "run_id": "9d26240a6fa847efa68066bbb48e0478",
+    "metrics": {
+      "average_precision": 0.7211238525349979,
+      "precision": 0.7545126353790613,
+      "recall": 0.5122549019607843,
+      "f1": 0.6102189781021898
+    }
+  },
+  "candidate": {
+    "version": "2",
+    "run_id": "52eff7c0c0134d6092e1fafab5ff5129",
+    "model_uri": "models:/m-359843e656f042a8bd551495159ccb63",
+    "alias": "candidate",
+    "model_name": "hist_gradient_boosting",
+    "metrics": {
+      "average_precision": 0.7211238525349979,
+      "precision": 0.7545126353790613,
+      "recall": 0.5122549019607843,
+      "f1": 0.6102189781021898
+    }
+  },
+  "primary_metric_delta": 0.0,
+  "candidate_beats_current_on_validation": false,
+  "note_for_gate": "Informational only. The promotion decision (validation AP, tests, API-vs-direct check) belongs to the promotion gate; this command never moves the champion alias.",
+  "new_data": {
+    "used": false
+  },
+  "data_sha256": "90f6625c31bdfcb0cde3b94c4f3004e43795e382921d0a5be67c4bd490b38818",
+  "git": {
+    "commit": "31dde071ea2e8e422fca6306067faa0348fde8da",
+    "dirty": true
+  }
+}

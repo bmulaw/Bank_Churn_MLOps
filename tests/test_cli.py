@@ -88,3 +88,71 @@ def test_hash_command(tmp_path, capsys):
 def test_unknown_command_exits_with_usage_error():
     with pytest.raises(SystemExit):
         cli.main(["nope"])
+
+
+# ----------------------------------------------------------------- MLflow commands
+import subprocess
+import sys
+
+from bank_churn import registry
+from bank_churn.synthetic import make_bank_customers
+
+
+def test_train_register_creates_version_alias_record_and_bundle(config_file, tmp_path, capsys,
+                                                                 bank_config):
+    assert run(config_file, tmp_path, "train", "--register") == 0
+    out = capsys.readouterr().out
+    assert "registered: churn-bank v1 alias=candidate" in out and "run=" in out
+    from bank_churn.tracking import configure_tracking
+
+    configure_tracking(bank_config)
+    assert registry.version_of(registry.get_alias_version(bank_config, "candidate")) == "1"
+    rec = json.loads((tmp_path / "reports" / "registration_record.json").read_text())
+    assert rec["version"] == "1" and rec["run_id"] and len(rec["reference_records"]) == 5
+    bundle = load_bundle(tmp_path / "models" / "local")
+    assert bundle.info["model_version"] == "1" and bundle.info["run_id"] == rec["run_id"]
+
+
+def test_verify_model_in_a_fresh_process_and_export_bundle(config_file, tmp_path):
+    assert run(config_file, tmp_path, "train", "--register") == 0
+    proc = subprocess.run(
+        [sys.executable, "-m", "bank_churn.cli", "verify-model", "--config", str(config_file),
+         "--root", str(tmp_path)],
+        check=False, capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads(proc.stdout)["ok"] is True
+    assert run(config_file, tmp_path, "export-bundle", "--out", str(tmp_path / "exp")) == 0
+    assert load_bundle(tmp_path / "exp").info["alias"] == "candidate"
+
+
+def test_set_alias_and_retrain_commands(config_file, tmp_path, capsys):
+    assert run(config_file, tmp_path, "train", "--register") == 0
+    new = tmp_path / "new.csv"
+    make_bank_customers(120, seed=8, start_id=70_000_000).to_csv(new, index=False)
+    capsys.readouterr()
+    assert run(config_file, tmp_path, "retrain", "--new-data", str(new),
+               "--reason", "drift:age") == 0
+    out = capsys.readouterr().out
+    assert "candidate: v2" in out and "promotion is NOT done here" in out
+    report = json.loads((tmp_path / "reports" / "retrain_report.json").read_text())
+    assert report["reason"] == "drift:age" and report["new_data"]["rows"] == 120
+    assert run(config_file, tmp_path, "set-alias", "--alias", "champion", "--version", "2") == 0
+    assert "champion -> version 2" in capsys.readouterr().out
+
+
+def test_set_alias_unknown_version_is_a_clean_error(config_file, tmp_path, capsys):
+    assert run(config_file, tmp_path, "train", "--register") == 0
+    assert run(config_file, tmp_path, "set-alias", "--alias", "champion", "--version", "9") == 2
+    assert "no version 9" in capsys.readouterr().err
+
+
+def test_retrain_without_registered_model_is_a_clean_error(config_file, tmp_path, capsys):
+    assert run(config_file, tmp_path, "retrain") == 2
+    assert "train --track --register" in capsys.readouterr().err
+
+
+def test_unreachable_server_fails_fast_with_the_server_command(config_file, tmp_path, capsys):
+    code = run(config_file, tmp_path, "train", "--track", "--tracking-uri", "http://127.0.0.1:9")
+    assert code == 2
+    assert "mlflow server" in capsys.readouterr().err

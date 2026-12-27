@@ -38,16 +38,14 @@ def version_of(model_version) -> str:
 def model_uri_for_alias(config: TrainConfig, alias: str) -> str:
     return f"models:/{config.registered_model_name}@{alias}"
 
-
 def get_alias_version(config: TrainConfig, alias: str) -> ModelVersion | None:
     """The ModelVersion an alias points to, or ``None`` if the alias is not set."""
     try:
         return MlflowClient().get_model_version_by_alias(config.registered_model_name, alias)
     except MlflowException as exc:
-        if exc.error_code == "RESOURCE_DOES_NOT_EXIST":
+        if exc.error_code in ("RESOURCE_DOES_NOT_EXIST", "INVALID_PARAMETER_VALUE"):
             return None
         raise
-
 
 def set_alias(config: TrainConfig, alias: str, version: str | int) -> None:
     client = MlflowClient()
