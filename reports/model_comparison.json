@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at_utc": "2026-12-23T19:17:10+00:00",
+    "generated_at_utc": "2026-12-30T05:29:06+00:00",
     "git": {
-      "commit": "600f0142db0018ee59961c86e25fff1fa59364da",
+      "commit": "0a50f319b0aceabde9c2ec5e85bb0ac255911091",
       "dirty": true
     },
     "data_sha256": "90f6625c31bdfcb0cde3b94c4f3004e43795e382921d0a5be67c4bd490b38818",
@@ -44,7 +44,7 @@
       "val_f1": 0.0,
       "val_accuracy": 0.796,
       "val_roc_auc": 0.5,
-      "fit_seconds": 0.0116,
+      "fit_seconds": 0.0148,
       "params": {
         "constant": null,
         "random_state": 42,
@@ -79,7 +79,7 @@
       "val_f1": 0.325497287522604,
       "val_accuracy": 0.8135,
       "val_roc_auc": 0.7908891885900089,
-      "fit_seconds": 0.0326,
+      "fit_seconds": 0.0232,
       "params": {
         "C": "deprecated",
         "alpha": 1.0,
@@ -124,7 +124,7 @@
       "val_f1": 0.5996955859969558,
       "val_accuracy": 0.8685,
       "val_roc_auc": 0.8751370208887574,
-      "fit_seconds": 1.0909,
+      "fit_seconds": 1.384,
       "params": {
         "bootstrap": true,
         "categorical_features": null,
@@ -176,7 +176,7 @@
       "val_f1": 0.6102189781021898,
       "val_accuracy": 0.8665,
       "val_roc_auc": 0.8788004052123362,
-      "fit_seconds": 0.1601,
+      "fit_seconds": 0.1901,
       "params": {
         "categorical_features": "from_dtype",
         "class_weight": null,

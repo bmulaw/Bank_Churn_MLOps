@@ -69,10 +69,10 @@ If port 5000 is busy, use 5001 in the server command, in `configs/train.json` an
 |---|---:|---:|---:|---:|
 | baseline (most frequent) | 0.204 | 0.000 | 0.000 | 0.000 |
 | logistic regression | 0.499 | 0.621 | 0.221 | 0.326 |
-| random forest | 0.709 | 0.792 | 0.476 | 0.594 |
+| random forest | 0.709 | 0.791 | 0.483 | 0.600 |
 | **HistGradientBoosting (selected)** | **0.721** | 0.755 | 0.512 | 0.610 |
 
-The 0.012 gap to the forest is above the tie tolerance, but it is one split: do not read it as significant.
+The 0.012 gap between the Histogram-Based Gradient Boosting and the Random Forest is above the tie tolerance, but this is one split: do not read it as significant.
 The logistic model is weak because churn depends non-linearly on features such as age and number of products.
 Details: `reports/selection_note.md`. Regenerate on your machine with `uv run bank-churn train`.
 
