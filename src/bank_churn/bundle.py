@@ -96,7 +96,9 @@ def save_bundle(pipeline: Any, info: dict[str, Any], out_dir: str | Path) -> Pat
     out.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipeline, out / PIPELINE_FILE)
     info = {**info, "pipeline_sha256": sha256_file(out / PIPELINE_FILE)}
-    (out / INFO_FILE).write_text(json.dumps(info, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out / INFO_FILE).write_text(
+        json.dumps(info, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     return out
 
 

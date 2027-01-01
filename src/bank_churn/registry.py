@@ -38,7 +38,8 @@ def version_of(model_version) -> str:
 def model_uri_for_alias(config: TrainConfig, alias: str) -> str:
     return f"models:/{config.registered_model_name}@{alias}"
 
-def get_alias_version(config: TrainConfig, alias: str) -> ModelVersion | None:
+
+def get_alias_version(config: TrainConfig, alias: str) -> MlflowClient | None:
     """The ModelVersion an alias points to, or ``None`` if the alias is not set."""
     try:
         return MlflowClient().get_model_version_by_alias(config.registered_model_name, alias)
@@ -47,14 +48,13 @@ def get_alias_version(config: TrainConfig, alias: str) -> ModelVersion | None:
             return None
         raise
 
+
 def set_alias(config: TrainConfig, alias: str, version: str | int) -> None:
     client = MlflowClient()
     try:
         client.get_model_version(config.registered_model_name, str(version))
     except MlflowException as exc:
-        raise RegistryError(
-            f"{config.registered_model_name} has no version {version}"
-        ) from exc
+        raise RegistryError(f"{config.registered_model_name} has no version {version}") from exc
     client.set_registered_model_alias(config.registered_model_name, alias, str(version))
 
 
@@ -82,7 +82,7 @@ def register_and_alias(
     }
 
 
-def resolve_current(config: TrainConfig) -> ModelVersion | None:
+def resolve_current(config: TrainConfig) -> MlflowClient | None:
     """The model currently in force: ``champion`` if set, else ``candidate``, else ``None``."""
     return get_alias_version(config, config.champion_alias) or get_alias_version(
         config, config.candidate_alias
@@ -133,8 +133,9 @@ def reference_records(prepared: PreparedData, pipeline, n: int = 5) -> list[dict
     X = prepared.contract.parse_features(frame)
     scores = positive_scores(pipeline, X, prepared.contract.positive_class)
     out = []
-    for (_, row), cid, score in zip(X.iterrows(), frame[prepared.contract.id_column], scores,
-                                    strict=True):
+    for (_, row), cid, score in zip(
+        X.iterrows(), frame[prepared.contract.id_column], scores, strict=True
+    ):
         record = {prepared.contract.id_column: int(cid), **row.to_dict()}
         record["expected_churn_probability"] = float(score)
         out.append(record)

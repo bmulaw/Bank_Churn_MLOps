@@ -126,10 +126,13 @@ def compare_reports(before: dict[str, Any], after: dict[str, Any]) -> dict[str, 
         for k in sorted(set(pkg_b) | set(pkg_a))
         if pkg_b.get(k) != pkg_a.get(k)
     }
+    before_sha256, after_sha256 = before["source"]["sha256"], after["source"]["sha256"]
+    before_data, after_data = before["data"], after["data"]
+    before_pyevn, after_pyenv = before["environment"]["python"], after["environment"]["python"]
     return {
-        "source_hash_equal": before["source"]["sha256"] == after["source"]["sha256"],
-        "data_statistics_equal": before["data"] == after["data"],
-        "python_equal": before["environment"]["python"] == after["environment"]["python"],
+        "source_hash_equal": before_sha256 == after_sha256,
+        "data_statistics_equal": before_data == after_data,
+        "python_equal": before_pyevn == after_pyenv,
         "package_differences": pkg_diff,
-        "identical_environment": not pkg_diff and before["environment"]["python"] == after["environment"]["python"],
+        "identical_environment": not pkg_diff and before_pyevn == after_pyenv,
     }

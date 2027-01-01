@@ -1,10 +1,13 @@
 import json
+import subprocess
+import sys
 
 import pandas as pd
 import pytest
 
-from bank_churn import cli
+from bank_churn import cli, registry
 from bank_churn.bundle import load_bundle
+from bank_churn.synthetic import make_bank_customers
 
 
 def run(config_file, tmp_path, *args):
@@ -41,11 +44,14 @@ def test_inspect_is_repeatable_and_compare_reports_agrees(config_file, tmp_path,
 
 
 def test_compare_reports_returns_nonzero_when_data_differs(tmp_path):
-    a = {"source": {"sha256": "1"}, "data": {"x": 1}, "environment": {"python": "3", "packages": {}}}
-    b = {"source": {"sha256": "2"}, "data": {"x": 2}, "environment": {"python": "3", "packages": {}}}
+    env = {"python": "3", "packages": {}}
+    a = {"source": {"sha256": "1"}, "data": {"x": 1}, "environment": env}
+    b = {"source": {"sha256": "2"}, "data": {"x": 2}, "environment": env}
     pa, pb = tmp_path / "a.json", tmp_path / "b.json"
+
     pa.write_text(json.dumps(a))
     pb.write_text(json.dumps(b))
+
     assert cli.main(["compare-reports", str(pa), str(pb)]) == 1
 
 
@@ -91,15 +97,9 @@ def test_unknown_command_exits_with_usage_error():
 
 
 # ----------------------------------------------------------------- MLflow commands
-import subprocess
-import sys
-
-from bank_churn import registry
-from bank_churn.synthetic import make_bank_customers
-
-
-def test_train_register_creates_version_alias_record_and_bundle(config_file, tmp_path, capsys,
-                                                                 bank_config):
+def test_train_register_creates_version_alias_record_and_bundle(
+    config_file, tmp_path, capsys, bank_config
+):
     assert run(config_file, tmp_path, "train", "--register") == 0
     out = capsys.readouterr().out
     assert "registered: churn-bank v1 alias=candidate" in out and "run=" in out
@@ -116,9 +116,19 @@ def test_train_register_creates_version_alias_record_and_bundle(config_file, tmp
 def test_verify_model_in_a_fresh_process_and_export_bundle(config_file, tmp_path):
     assert run(config_file, tmp_path, "train", "--register") == 0
     proc = subprocess.run(
-        [sys.executable, "-m", "bank_churn.cli", "verify-model", "--config", str(config_file),
-         "--root", str(tmp_path)],
-        check=False, capture_output=True, text=True,
+        [
+            sys.executable,
+            "-m",
+            "bank_churn.cli",
+            "verify-model",
+            "--config",
+            str(config_file),
+            "--root",
+            str(tmp_path),
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
     )
     assert proc.returncode == 0, proc.stderr
     assert json.loads(proc.stdout)["ok"] is True
@@ -131,8 +141,9 @@ def test_set_alias_and_retrain_commands(config_file, tmp_path, capsys):
     new = tmp_path / "new.csv"
     make_bank_customers(120, seed=8, start_id=70_000_000).to_csv(new, index=False)
     capsys.readouterr()
-    assert run(config_file, tmp_path, "retrain", "--new-data", str(new),
-               "--reason", "drift:age") == 0
+    assert (
+        run(config_file, tmp_path, "retrain", "--new-data", str(new), "--reason", "drift:age") == 0
+    )
     out = capsys.readouterr().out
     assert "candidate: v2" in out and "promotion is NOT done here" in out
     report = json.loads((tmp_path / "reports" / "retrain_report.json").read_text())

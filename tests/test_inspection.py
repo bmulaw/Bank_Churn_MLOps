@@ -74,7 +74,11 @@ def test_save_report_writes_valid_json(tmp_path, contract):
     df = make_bank_customers(40, seed=0)
     csv = tmp_path / "d.csv"
     df.to_csv(csv, index=False)
-    out = inspection.save_report(inspection.build_report(df, csv, contract), tmp_path / "r" / "o.json")
+
+    out = inspection.save_report(
+        inspection.build_report(df, csv, contract), tmp_path / "r" / "o.json"
+    )
+
     assert json.loads(out.read_text())["data"]["dimensions"]["rows"] == 40
 
 
