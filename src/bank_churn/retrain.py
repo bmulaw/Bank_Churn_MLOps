@@ -74,8 +74,9 @@ def split_new_data(
     return new_df.loc[train_idx].sort_index(), new_df.loc[valid_idx].sort_index()
 
 
-def augment(prepared: PreparedData, new_df: pd.DataFrame, config: TrainConfig,
-            new_data_sha256: str) -> PreparedData:
+def augment(
+    prepared: PreparedData, new_df: pd.DataFrame, config: TrainConfig, new_data_sha256: str
+) -> PreparedData:
     """Original train/valid/test plus the new batch spread over train and valid; test untouched."""
     check_no_id_overlap(new_df, prepared)
     contract = prepared.contract
@@ -114,8 +115,12 @@ def augment(prepared: PreparedData, new_df: pd.DataFrame, config: TrainConfig,
 
 
 def pick_spec(config: TrainConfig, requested: str | None, current_run_params: dict) -> ModelSpec:
-    """Model to retrain: explicit request > the model behind the current version > config default."""
-    candidates = [requested, current_run_params.get("model_name"), config.retrain_default_model_type]
+    """Model to retrain: explicit request > the model behind the curr version > config default."""
+    candidates = [
+        requested,
+        current_run_params.get("model_name"),
+        config.retrain_default_model_type,
+    ]
     for key in candidates:
         if not key:
             continue
@@ -195,6 +200,7 @@ def retrain(
     )
     metric = config.primary_metric
     delta = result.metrics[metric] - current_metrics[metric]
+    metrics_supplied = ("average_precision", "precision", "recall", "f1")
     report = {
         "triggered_at_utc": utc_now_iso(),
         "reason": reason,
@@ -206,7 +212,7 @@ def retrain(
         "current": {
             "version": current_version,
             "run_id": current_run_id,
-            "metrics": {k: current_metrics[k] for k in ("average_precision", "precision", "recall", "f1")},
+            "metrics": {k: current_metrics[k] for k in metrics_supplied},
         },
         "candidate": {
             "version": registered["version"],
@@ -214,7 +220,7 @@ def retrain(
             "model_uri": registered["model_uri"],
             "alias": registered["alias"],
             "model_name": spec.name,
-            "metrics": {k: result.metrics[k] for k in ("average_precision", "precision", "recall", "f1")},
+            "metrics": {k: result.metrics[k] for k in metrics_supplied},
         },
         "primary_metric_delta": delta,
         "candidate_beats_current_on_validation": bool(delta > 0),

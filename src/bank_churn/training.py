@@ -88,9 +88,7 @@ def prepare_data(
     contract = contract or config.load_contract()
     if df is None:
         path = config.data_file
-        sha = (
-            verify_sha256(path, config.expected_sha256) if verify_hash else sha256_file(path)
-        )
+        sha = verify_sha256(path, config.expected_sha256) if verify_hash else sha256_file(path)
         df = load_raw(path, contract)
         source_name = path.name
     else:
@@ -174,7 +172,8 @@ def select_best(results: list[CandidateResult], config: TrainConfig) -> dict[str
     rank = {name: i for i, name in enumerate(config.simplicity_order)}
     chosen = min(tied, key=lambda r: (rank.get(r.name, len(rank)), -r.metrics[metric]))
     if chosen.name == best.name:
-        reason = f"'{chosen.name}' has the highest validation {metric} ({best.metrics[metric]:.4f})."
+        reason = f"'{chosen.name}' has the highest validation {metric} \
+                    ({best.metrics[metric]:.4f})."
     else:
         reason = (
             f"'{best.name}' has the highest validation {metric} ({best.metrics[metric]:.4f}) but "

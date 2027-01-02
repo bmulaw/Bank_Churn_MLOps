@@ -1,6 +1,6 @@
 """Synthetic bank customers that obey the feature contract.
 
-Used for tests, CI (the real CSV is never in Git). 
+Used for tests, CI (the real CSV is never in Git).
 The signal is invented: models trained on it say nothing about real
 customers. The marginals roughly mimic the real file.
 """

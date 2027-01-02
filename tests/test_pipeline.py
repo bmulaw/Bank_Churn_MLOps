@@ -90,9 +90,11 @@ def test_missing_numeric_value_follows_median_policy(fitted, data, contract):
     X, _ = data["valid"]
     row = X.head(1).copy()
     row["balance"] = np.nan
-    median = fitted.named_steps["preprocessor"].named_transformers_["num"]["imputer"].statistics_[
-        contract.numeric_features.index("balance")
-    ]
+    median = (
+        fitted.named_steps["preprocessor"]
+        .named_transformers_["num"]["imputer"]
+        .statistics_[contract.numeric_features.index("balance")]
+    )
     filled = row.copy()
     filled["balance"] = median
     np.testing.assert_allclose(fitted.predict_proba(row), fitted.predict_proba(filled))

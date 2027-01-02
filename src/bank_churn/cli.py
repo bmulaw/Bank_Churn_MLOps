@@ -50,9 +50,11 @@ def cmd_inspect(args: argparse.Namespace) -> int:
     out = Path(args.out) if args.out else cfg.reports / "data_overview.json"
     inspection.save_report(report, out)
     data = report["data"]
-    print(f"rows={data['dimensions']['rows']} cols={data['dimensions']['columns']} "
-          f"churn_rate={data['target']['proportions'].get('1')} "
-          f"duplicate_ids={data['duplicate_customer_ids']}")
+    print(
+        f"rows={data['dimensions']['rows']} cols={data['dimensions']['columns']} "
+        f"churn_rate={data['target']['proportions'].get('1')} "
+        f"duplicate_ids={data['duplicate_customer_ids']}"
+    )
     print(f"sha256={sha}")
     print(f"report written to {out}")
     return 0
@@ -89,12 +91,19 @@ def cmd_train(args: argparse.Namespace) -> int:
     if args.register:
         rec = observer.records[selected.name]
         registry_info = registry.register_and_alias(
-            cfg, rec["model_uri"], rec["run_id"],
+            cfg,
+            rec["model_uri"],
+            rec["run_id"],
             tags={"data_sha256": prepared.data_sha256, "model_name": selected.name},
         )
         registry.write_registration_record(
-            cfg.reports / "registration_record.json", cfg, registry_info, prepared,
-            selected.pipeline, selected.name, selected.metrics[cfg.primary_metric],
+            cfg.reports / "registration_record.json",
+            cfg,
+            registry_info,
+            prepared,
+            selected.pipeline,
+            selected.name,
+            selected.metrics[cfg.primary_metric],
         )
     out = Path(args.out) if args.out else cfg.models_path / "local"
     info = build_model_info(selected, prepared, cfg, registry=registry_info)
@@ -102,12 +111,16 @@ def cmd_train(args: argparse.Namespace) -> int:
     for r in results:
         m = r.metrics
         run = f" run={observer.records[r.name]['run_id']}" if observer else ""
-        print(f"{r.name:<24} AP={m['average_precision']:.4f} P={m['precision']:.3f} "
-              f"R={m['recall']:.3f} F1={m['f1']:.3f} fit={r.fit_seconds:.2f}s{run}")
+        print(
+            f"{r.name:<24} AP={m['average_precision']:.4f} P={m['precision']:.3f} "
+            f"R={m['recall']:.3f} F1={m['f1']:.3f} fit={r.fit_seconds:.2f}s{run}"
+        )
     print(f"selected: {decision['selected']} -- {decision['reason']}")
     if args.register:
-        print(f"registered: {registry_info['registered_model_name']} v{registry_info['version']} "
-              f"alias={registry_info['alias']} run_id={registry_info['run_id']}")
+        print(
+            f"registered: {registry_info['registered_model_name']} v{registry_info['version']} "
+            f"alias={registry_info['alias']} run_id={registry_info['run_id']}"
+        )
         print(f"model_uri: {registry_info['model_uri']}")
     print(f"reports: {paths['json']}, {paths['csv']}, {paths['note']}")
     print(f"bundle:  {out}")
@@ -153,13 +166,17 @@ def cmd_retrain(args: argparse.Namespace) -> int:
         skip_hash_check=args.skip_hash_check,
         report_path=args.report,
     )
-    print(f"candidate: v{report['candidate']['version']} ({report['candidate']['model_name']}) "
-          f"run_id={report['candidate']['run_id']}")
+    print(
+        f"candidate: v{report['candidate']['version']} ({report['candidate']['model_name']}) "
+        f"run_id={report['candidate']['run_id']}"
+    )
     print(f"current:   v{report['current']['version']}")
-    print(f"validation {report['primary_metric']}: current="
-          f"{report['current']['metrics'][report['primary_metric']]:.4f} candidate="
-          f"{report['candidate']['metrics'][report['primary_metric']]:.4f} "
-          f"delta={report['primary_metric_delta']:+.4f}")
+    print(
+        f"validation {report['primary_metric']}: current="
+        f"{report['current']['metrics'][report['primary_metric']]:.4f} candidate="
+        f"{report['candidate']['metrics'][report['primary_metric']]:.4f} "
+        f"delta={report['primary_metric_delta']:+.4f}"
+    )
     print(f"report: {report['report_path']}  (promotion is NOT done here: see the gate)")
     return 0
 
@@ -182,8 +199,11 @@ def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--config", default=DEFAULT_CONFIG, help="training config JSON")
     common.add_argument("--root", default=".", help="project root for relative paths")
-    common.add_argument("--skip-hash-check", action="store_true",
-                        help="do not verify the raw CSV SHA-256 (not recommended)")
+    common.add_argument(
+        "--skip-hash-check",
+        action="store_true",
+        help="do not verify the raw CSV SHA-256 (not recommended)",
+    )
     tracking = argparse.ArgumentParser(add_help=False)
     tracking.add_argument("--tracking-uri", help="override the MLflow tracking URI from the config")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -205,19 +225,30 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--out", help="bundle directory (default models/local)")
     p.add_argument("--track", action="store_true", help="log every candidate to MLflow")
-    p.add_argument("--register", action="store_true",
-                   help="register the selected model and set the candidate alias (implies --track)")
+    p.add_argument(
+        "--register",
+        action="store_true",
+        help="register the selected model and set the candidate alias (implies --track)",
+    )
     p.set_defaults(func=cmd_train)
 
-    p = sub.add_parser("export-bundle", parents=[common, tracking],
-                       help="write pipeline.joblib + model_info.json for a registry alias")
+    p = sub.add_parser(
+        "export-bundle",
+        parents=[common, tracking],
+        help="write pipeline.joblib + model_info.json for a registry alias",
+    )
     p.add_argument("--alias", help="alias to export (default: candidate)")
     p.add_argument("--out", help="bundle directory (default models/bundle)")
     p.set_defaults(func=cmd_export_bundle)
 
-    p = sub.add_parser("verify-model", parents=[common, tracking],
-                       help="fresh-process check of the registered model against recorded output")
-    p.add_argument("--record", help="registration record (default reports/registration_record.json)")
+    p = sub.add_parser(
+        "verify-model",
+        parents=[common, tracking],
+        help="fresh-process check of the registered model against recorded output",
+    )
+    p.add_argument(
+        "--record", help="registration record (default reports/registration_record.json)"
+    )
     p.add_argument("--alias")
     p.add_argument("--atol", type=float, default=1e-6)
     p.set_defaults(func=cmd_verify_model)
@@ -227,8 +258,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--version", required=True)
     p.set_defaults(func=cmd_set_alias)
 
-    p = sub.add_parser("retrain", parents=[common, tracking],
-                       help="train the next candidate version (drift trigger entry point)")
+    p = sub.add_parser(
+        "retrain",
+        parents=[common, tracking],
+        help="train the next candidate version (drift trigger entry point)",
+    )
     p.add_argument("--new-data", help="CSV of new labelled customers with FRESH customer ids")
     p.add_argument("--model", help="model name/type to retrain (default: the current model's)")
     p.add_argument("--reason", default="manual", help="e.g. drift:age (recorded in MLflow)")

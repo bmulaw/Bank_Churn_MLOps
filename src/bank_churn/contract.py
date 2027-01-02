@@ -1,7 +1,8 @@
 """Feature contract: the single source of truth shared by training, tests and serving.
 
-The contract answers four questions for every consumer which columns exist, what type each has, what happens to nulls, and which
-class is positive. It is loaded from ``configs/feature_contract.json``.
+The contract answers four questions for every consumer which columns exist, what type
+each has, what happens to nulls, and which class is positive. It is loaded from
+``configs/feature_contract.json``.
 
 Design rule: *parsing* (strings -> numbers, blank -> null, bounds) is stateless and lives
 here; *learned* preprocessing (median, scaler, one-hot) lives inside the sklearn Pipeline.
@@ -219,9 +220,7 @@ def _parse_numeric(col: pd.Series, spec: FeatureSpec) -> pd.Series:
         except (ValueError, TypeError) as exc:
             numeric = pd.to_numeric(text, errors="coerce")
             bad = sorted(set(text[numeric.isna() & text.notna()]))[:5]
-            raise ContractError(
-                f"column '{spec.name}' has non-numeric value(s) {bad}"
-            ) from exc
+            raise ContractError(f"column '{spec.name}' has non-numeric value(s) {bad}") from exc
     if np.isinf(parsed.to_numpy(dtype="float64", na_value=np.nan)).any():
         raise ContractError(f"column '{spec.name}' contains infinite values")
     return parsed

@@ -24,7 +24,9 @@ def world(tmp_path_factory):
         cfg, rec["hist_gradient_boosting"]["model_uri"], rec["hist_gradient_boosting"]["run_id"]
     )
     v2 = registry.register_and_alias(
-        cfg, rec["logistic_regression"]["model_uri"], rec["logistic_regression"]["run_id"],
+        cfg,
+        rec["logistic_regression"]["model_uri"],
+        rec["logistic_regression"]["run_id"],
         alias="challenger",
     )
     return cfg, prepared, results, v1, v2
@@ -56,12 +58,14 @@ def test_alias_loading_reproduces_training_predictions(world):
     X, _ = prepared.xy("valid")
     loaded = registry.load_registered(cfg, alias="candidate")
     np.testing.assert_allclose(
-        loaded.predict_proba(X), results["hist_gradient_boosting"].pipeline.predict_proba(X),
+        loaded.predict_proba(X),
+        results["hist_gradient_boosting"].pipeline.predict_proba(X),
         atol=1e-9,
     )
     by_version = registry.load_registered(cfg, version="2")
     np.testing.assert_allclose(
-        by_version.predict_proba(X), results["logistic_regression"].pipeline.predict_proba(X),
+        by_version.predict_proba(X),
+        results["logistic_regression"].pipeline.predict_proba(X),
         atol=1e-9,
     )
 
@@ -126,8 +130,13 @@ def test_registration_record_and_verification_roundtrip(world, tmp_path):
     cfg, prepared, results, v1, _ = world
     reset_aliases(cfg)
     path = registry.write_registration_record(
-        tmp_path / "rec.json", cfg, v1, prepared, results["hist_gradient_boosting"].pipeline,
-        "hist_gradient_boosting", 0.7,
+        tmp_path / "rec.json",
+        cfg,
+        v1,
+        prepared,
+        results["hist_gradient_boosting"].pipeline,
+        "hist_gradient_boosting",
+        0.7,
     )
     rec = json.loads(path.read_text())
     assert rec["version"] == "1" and len(rec["reference_records"]) == 5
@@ -140,8 +149,13 @@ def test_verification_detects_a_moved_alias_and_tampered_expectations(world, tmp
     cfg, prepared, results, v1, _ = world
     reset_aliases(cfg)
     path = registry.write_registration_record(
-        tmp_path / "rec.json", cfg, v1, prepared, results["hist_gradient_boosting"].pipeline,
-        "hist_gradient_boosting", 0.7,
+        tmp_path / "rec.json",
+        cfg,
+        v1,
+        prepared,
+        results["hist_gradient_boosting"].pipeline,
+        "hist_gradient_boosting",
+        0.7,
     )
     registry.set_alias(cfg, "candidate", 2)
     moved = registry.verify_registered(cfg, path)
@@ -156,8 +170,13 @@ def test_verification_detects_a_moved_alias_and_tampered_expectations(world, tmp
 def test_verification_handles_missing_alias(world, tmp_path):
     cfg, prepared, results, v1, _ = world
     path = registry.write_registration_record(
-        tmp_path / "rec.json", cfg, v1, prepared, results["hist_gradient_boosting"].pipeline,
-        "hist_gradient_boosting", 0.7,
+        tmp_path / "rec.json",
+        cfg,
+        v1,
+        prepared,
+        results["hist_gradient_boosting"].pipeline,
+        "hist_gradient_boosting",
+        0.7,
     )
     with pytest.raises(RegistryError, match="not set"):
         registry.verify_registered(cfg, path, alias="ghost")

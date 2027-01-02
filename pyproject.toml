@@ -21,6 +21,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
@@ -31,3 +32,18 @@ testpaths = ["tests"]
 filterwarnings = [
     "ignore:Hint. Inferred schema contains integer:UserWarning",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+source = ["src/bank_churn"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
