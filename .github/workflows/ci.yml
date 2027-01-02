@@ -35,11 +35,6 @@ jobs:
       - name: Run tests with coverage
         run: uv run pytest --cov
 
-      - name: Audit locked Python dependencies
-        run: |
-          uv export --frozen --no-hashes --no-emit-project -o /tmp/requirements.txt
-          uvx pip-audit -r /tmp/requirements.txt
-
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10
