@@ -79,9 +79,7 @@ def test_logged_pipeline_reloads_with_identical_predictions(tracked):
     X, _ = prepared.xy("valid")
     for r in results:
         loaded = mlflow.sklearn.load_model(observer.records[r.name]["model_uri"])
-        np.testing.assert_allclose(
-            loaded.predict_proba(X), r.pipeline.predict_proba(X), atol=1e-9
-        )
+        np.testing.assert_allclose(loaded.predict_proba(X), r.pipeline.predict_proba(X), atol=1e-9)
 
 
 def test_logged_model_has_a_signature_on_original_feature_columns(tracked):

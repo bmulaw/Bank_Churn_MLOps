@@ -35,9 +35,21 @@ def test_info_contains_the_handoff_fields(saved, bank_config):
     d, _result, prepared = saved
     info = json.loads((d / "model_info.json").read_text())
     for key in (
-        "registered_model_name", "model_version", "run_id", "model_uri", "alias",
-        "feature_columns", "positive_class", "threshold", "validation_metrics",
-        "data_sha256", "split", "git", "environment", "feature_contract", "pipeline_sha256",
+        "registered_model_name",
+        "model_version",
+        "run_id",
+        "model_uri",
+        "alias",
+        "feature_columns",
+        "positive_class",
+        "threshold",
+        "validation_metrics",
+        "data_sha256",
+        "split",
+        "git",
+        "environment",
+        "feature_contract",
+        "pipeline_sha256",
     ):
         assert key in info, key
     assert info["registered_model_name"] == "churn-bank"
@@ -97,8 +109,8 @@ def test_bundle_loads_and_predicts_in_a_fresh_process_without_this_package(saved
         import json, sys
         assert "bank_churn" not in sys.modules
         import joblib, pandas as pd
-        pipe = joblib.load(r"{d / 'pipeline.joblib'}")
-        X = pd.read_csv(r"{tmp_path / 'x.csv'}")
+        pipe = joblib.load(r"{d / "pipeline.joblib"}")
+        X = pd.read_csv(r"{tmp_path / "x.csv"}")
         print(json.dumps(pipe.predict_proba(X)[:, 1].tolist()))
         assert "bank_churn" not in sys.modules
         """

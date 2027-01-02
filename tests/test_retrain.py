@@ -72,9 +72,10 @@ def test_report_is_machine_readable_and_gate_ready(cfg):
     assert saved["candidate"]["run_id"] and saved["candidate"]["model_uri"]
     for side in ("current", "candidate"):
         assert {"average_precision", "precision", "recall", "f1"} <= set(saved[side]["metrics"])
-    delta = saved["candidate"]["metrics"]["average_precision"] - saved["current"]["metrics"][
-        "average_precision"
-    ]
+    delta = (
+        saved["candidate"]["metrics"]["average_precision"]
+        - saved["current"]["metrics"]["average_precision"]
+    )
     assert saved["primary_metric_delta"] == pytest.approx(delta)
     assert saved["candidate_beats_current_on_validation"] == (delta > 0)
     assert "never moves the champion" in saved["note_for_gate"]

@@ -27,7 +27,12 @@ def test_contract_loads_with_expected_roles(contract):
     assert contract.target_column == "churn"
     assert contract.positive_class == 1
     assert contract.numeric_features == [
-        "credit_score", "age", "tenure", "balance", "products_number", "estimated_salary",
+        "credit_score",
+        "age",
+        "tenure",
+        "balance",
+        "products_number",
+        "estimated_salary",
     ]
     assert contract.categorical_features == ["country", "gender"]
     assert contract.binary_features == ["credit_card", "active_member"]
@@ -145,7 +150,9 @@ def test_encode_target_rejects_unknown_label(contract):
 
 def test_definition_rejects_target_as_feature():
     raw = {
-        "contract_version": "x", "dataset_name": "d", "id_column": "id",
+        "contract_version": "x",
+        "dataset_name": "d",
+        "id_column": "id",
         "target": {"column": "y", "positive_class": 1, "mapping": {"0": 0, "1": 1}},
         "features": {"numeric": [{"name": "y"}]},
     }
@@ -155,7 +162,9 @@ def test_definition_rejects_target_as_feature():
 
 def test_definition_rejects_duplicate_features():
     raw = {
-        "contract_version": "x", "dataset_name": "d", "id_column": "id",
+        "contract_version": "x",
+        "dataset_name": "d",
+        "id_column": "id",
         "target": {"column": "y", "positive_class": 1, "mapping": {"0": 0, "1": 1}},
         "features": {"numeric": [{"name": "a"}], "categorical": [{"name": "a"}]},
     }
@@ -165,7 +174,9 @@ def test_definition_rejects_duplicate_features():
 
 def test_definition_rejects_bad_positive_class():
     raw = {
-        "contract_version": "x", "dataset_name": "d", "id_column": "id",
+        "contract_version": "x",
+        "dataset_name": "d",
+        "id_column": "id",
         "target": {"column": "y", "positive_class": 5, "mapping": {"0": 0, "1": 1}},
         "features": {"numeric": [{"name": "a"}]},
     }

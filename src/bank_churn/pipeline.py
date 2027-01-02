@@ -68,9 +68,7 @@ def make_classifier(spec: ModelSpec, seed: int) -> BaseEstimator:
 
 def build_pipeline(classifier: BaseEstimator, contract: FeatureContract) -> Pipeline:
     """Complete unfitted Pipeline: ``preprocessor`` then ``classifier`` (fresh state each call)."""
-    return Pipeline(
-        [("preprocessor", build_preprocessor(contract)), ("classifier", classifier)]
-    )
+    return Pipeline([("preprocessor", build_preprocessor(contract)), ("classifier", classifier)])
 
 
 def build_candidate(spec: ModelSpec, contract: FeatureContract, seed: int) -> Pipeline:

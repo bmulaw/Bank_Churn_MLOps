@@ -29,7 +29,7 @@ def test_missing_feature_raises_contract_error(stub_bundle, sample_customers):
 
 
 def test_unknown_category_and_missing_value_is_accepted_with_valid_probabilities(
-        stub_bundle, sample_customers
+    stub_bundle, sample_customers
 ):
     unseen_df = sample_customers.copy()
     unseen_df.loc[unseen_df.index[:5], "country"] = "Brazil"
@@ -63,11 +63,9 @@ def test_save_and_reload_matches_within_tolerance(bank_config, sample_customers,
     prepared = training.prepare_data(bank_config)
     X = prepared.contract.parse_features(sample_customers)
     spec = next(m for m in bank_config.models if m.type == "logistic_regression")
-    
+
     result = training.fit_candidate(spec, prepared, bank_config)
-    before = positive_scores(
-        result.pipeline, X, prepared.contract.positive_class
-    )
+    before = positive_scores(result.pipeline, X, prepared.contract.positive_class)
     info = build_model_info(result, prepared, bank_config, stub=True)
     bundle_dir = save_bundle(result.pipeline, info, tmp_path / "reloaded_bundle")
     reloaded = load_bundle(bundle_dir)

@@ -97,8 +97,11 @@ def test_observer_is_called_around_every_candidate(bank_config, prepared):
             events.append(("record", result.name))
 
     training.run_comparison(bank_config, prepared, observer=Obs())
-    assert events[:3] == [("start", "dummy_baseline"), ("record", "dummy_baseline"),
-                          ("end", "dummy_baseline")]
+    assert events[:3] == [
+        ("start", "dummy_baseline"),
+        ("record", "dummy_baseline"),
+        ("end", "dummy_baseline"),
+    ]
     assert len(events) == 3 * len(bank_config.models)
 
 
