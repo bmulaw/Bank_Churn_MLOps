@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 
 from bank_churn import prediction, training
-from bank_churn.bundle import load_bundle, save_bundle
+from bank_churn.bundle import build_model_info, load_bundle, save_bundle
 from bank_churn.contract import ContractError
-from bank_churn.pipeline import build_candidate
+from bank_churn.evaluation import positive_scores
 from bank_churn.stub import make_stub_bundle
 from bank_churn.synthetic import make_bank_customers
 
@@ -28,10 +28,13 @@ def test_missing_feature_raises_contract_error(stub_bundle, sample_customers):
         prediction.predict_scores(stub_bundle, bad_df)
 
 
-def test_unknown_category_is_accepted_with_valid_probabilities(stub_bundle, sample_customers):
+def test_unknown_category_and_missing_value_is_accepted_with_valid_probabilities(
+        stub_bundle, sample_customers
+):
     unseen_df = sample_customers.copy()
     unseen_df.loc[unseen_df.index[:5], "country"] = "Brazil"
     unseen_df.loc[unseen_df.index[5:8], "gender"] = "Other"
+    unseen_df.loc[unseen_df.index[8], "balance"] = np.nan
 
     scores = prediction.predict_scores(stub_bundle, unseen_df)
     assert scores.shape == (len(unseen_df),)
@@ -50,16 +53,24 @@ def test_probability_contract(stub_bundle, sample_customers):
     # Confirm scores align with positive_class=1 inside pipeline.classes_
     X = stub_bundle.contract.parse_features(sample_customers)
     pos_idx = list(stub_bundle.pipeline.classes_).index(stub_bundle.info["positive_class"])
-    expected = stub_bundle.pipeline.predict_proba(X)[:, pos_idx]
-    assert np.allclose(scores, expected, atol=1e-12)
+    prob = stub_bundle.pipeline.predict_proba(X)
+
+    assert np.allclose(prob.sum(axis=1), 1.0)
+    assert np.allclose(scores, prob[:, pos_idx], atol=1e-12)
 
 
-def test_save_and_reload_matches_within_tolerance(stub_bundle, sample_customers, tmp_path):
-    before = prediction.predict_scores(stub_bundle, sample_customers)
-
-    reloaded_dir = tmp_path / "reloaded_bundle"
-    save_bundle(stub_bundle.pipeline, stub_bundle.info, reloaded_dir)
-    reloaded = load_bundle(reloaded_dir)
+def test_save_and_reload_matches_within_tolerance(bank_config, sample_customers, tmp_path):
+    prepared = training.prepare_data(bank_config)
+    X = prepared.contract.parse_features(sample_customers)
+    spec = next(m for m in bank_config.models if m.type == "logistic_regression")
+    
+    result = training.fit_candidate(spec, prepared, bank_config)
+    before = positive_scores(
+        result.pipeline, X, prepared.contract.positive_class
+    )
+    info = build_model_info(result, prepared, bank_config, stub=True)
+    bundle_dir = save_bundle(result.pipeline, info, tmp_path / "reloaded_bundle")
+    reloaded = load_bundle(bundle_dir)
     after = prediction.predict_scores(reloaded, sample_customers)
 
     assert np.allclose(before, after, atol=1e-6)
@@ -82,12 +93,12 @@ def test_split_has_no_customer_overlap_and_test_is_reserved(bank_config):
 
 def test_preprocessing_fits_on_training_data_only(bank_config):
     prepared = training.prepare_data(bank_config)
-    X_train, y_train = prepared.xy("train")
+    X_train, _ = prepared.xy("train")
     X_valid, _ = prepared.xy("valid")
 
     spec = next(m for m in bank_config.models if m.type == "logistic_regression")
-    pipe = build_candidate(spec, prepared.contract, bank_config.seed)
-    pipe.fit(X_train, y_train)
+    result = training.fit_candidate(spec, prepared, bank_config)
+    pipe = result.pipeline
 
     num_branch = pipe.named_steps["preprocessor"].named_transformers_["num"]
     imputer_before = num_branch.named_steps["imputer"].statistics_.copy()
